@@ -46,41 +46,52 @@ class Gallery3DApp {
     }
 
     async init() {
-        // Setup renderer
-        this.renderer.setSize(window.innerWidth, window.innerHeight);
-        this.renderer.setPixelRatio(window.devicePixelRatio);
-        this.renderer.shadowMap.enabled = true;
-        this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-        document.body.appendChild(this.renderer.domElement);
-        
-        // Setup post-processing
-        this.setupPostProcessing();
-        
-        // Initialize managers
-        this.networkManager = new NetworkManager(this);
-        await this.networkManager.initialize();
-        
-        this.worldManager = new WorldManager(this);
-        this.playerController = new PlayerController(this);
-        this.uiManager = new UIManager(this);
-        this.audioManager = new AudioManager(this);
-        
-        // Initialize world and player
-        await this.worldManager.initialize();
-        this.playerController.initialize();
-        this.uiManager.initialize();
-        this.audioManager.initialize();
-        
-        // Setup event listeners
-        window.addEventListener('resize', this.onWindowResize.bind(this));
-        document.addEventListener('keydown', this.onKeyDown.bind(this));
-        
-        // Hide loading screen
-        document.getElementById('loading-screen').classList.add('hidden');
-        
-        // Start animation loop
-        this.initialized = true;
-        this.animate();
+        try {
+            // Setup renderer
+            this.renderer.setSize(window.innerWidth, window.innerHeight);
+            this.renderer.setPixelRatio(window.devicePixelRatio);
+            this.renderer.shadowMap.enabled = true;
+            this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            document.body.appendChild(this.renderer.domElement);
+            
+            // Setup post-processing
+            this.setupPostProcessing();
+            
+            // Initialize managers - ensure proper order and await each async operation
+            this.networkManager = new NetworkManager(this);
+            await this.networkManager.initialize();
+            
+            this.worldManager = new WorldManager(this);
+            await this.worldManager.initialize();
+            
+            this.playerController = new PlayerController(this);
+            this.playerController.initialize();
+            
+            this.uiManager = new UIManager(this);
+            this.uiManager.initialize();
+            
+            this.audioManager = new AudioManager(this);
+            this.audioManager.initialize();
+            
+            // Setup event listeners
+            window.addEventListener('resize', this.onWindowResize.bind(this));
+            document.addEventListener('keydown', this.onKeyDown.bind(this));
+            
+            // Hide loading screen
+            document.getElementById('loading-screen').classList.add('hidden');
+            
+            // Start animation loop
+            this.initialized = true;
+            this.animate();
+        } catch (error) {
+            console.error("Error initializing app:", error);
+            // Display error on loading screen
+            const loadingText = document.querySelector('.loading-text');
+            if (loadingText) {
+                loadingText.textContent = "Error loading gallery: " + error.message;
+                loadingText.style.color = "red";
+            }
+        }
     }
     
     setupPostProcessing() {

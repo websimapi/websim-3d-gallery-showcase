@@ -12,7 +12,8 @@ export class AudioManager {
     
     initialize() {
         // Set up global Howler settings
-        Howler.volume(0.8);
+        // Howler is a global object, not an ES module import
+        window.Howler.volume(0.8);
         
         // Load basic sound effects
         this.loadSounds();
@@ -22,19 +23,19 @@ export class AudioManager {
     }
     
     loadSounds() {
-        // Load basic sound effects
-        this.sounds.footstep = new Howl({
+        // Load basic sound effects using window.Howl instead of imported Howl
+        this.sounds.footstep = new window.Howl({
             src: ['https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/sounds/footstep.mp3'],
             volume: 0.3,
             rate: 1.2
         });
         
-        this.sounds.interact = new Howl({
+        this.sounds.interact = new window.Howl({
             src: ['https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/sounds/click.mp3'],
             volume: 0.5
         });
         
-        this.sounds.ambience = new Howl({
+        this.sounds.ambience = new window.Howl({
             src: ['https://cdn.jsdelivr.net/gh/mrdoob/three.js@master/examples/sounds/376737_Ambient_Noise.mp3'],
             volume: 0.2,
             loop: true
@@ -118,8 +119,8 @@ export class AudioManager {
             this.music.unload();
         }
         
-        // Create new Howl for music
-        this.music = new Howl({
+        // Create new Howl for music - using window.Howl
+        this.music = new window.Howl({
             src: [url],
             html5: true,
             volume: 0.7,
@@ -184,7 +185,7 @@ export class AudioManager {
     createSpatialSound(position, url, options = {}) {
         const id = `spatial_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
         
-        const sound = new Howl({
+        const sound = new window.Howl({
             src: [url],
             loop: options.loop || false,
             volume: options.volume || 1,
