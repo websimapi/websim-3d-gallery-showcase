@@ -1,0 +1,87 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Gallery Showcase</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+        "howler": "https://cdn.jsdelivr.net/npm/howler@2.2.3/dist/howler.min.js"
+      }
+    }
+    </script>
+</head>
+<body>
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-text">Loading Virtual Gallery...</div>
+    </div>
+
+    <div id="game-ui">
+        <div id="players-list" class="ui-panel">
+            <h3>Players Online</h3>
+            <div id="players-container"></div>
+        </div>
+
+        <div id="chat-container" class="ui-panel">
+            <div id="chat-messages"></div>
+            <div id="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+                <button id="send-message-btn">Send</button>
+            </div>
+        </div>
+
+        <div id="controls-info" class="ui-panel">
+            <h3>Controls</h3>
+            <p>WASD - Move</p>
+            <p>Mouse - Look around</p>
+            <p>E - Interact</p>
+            <p>M - Toggle map</p>
+            <p>T - Toggle chat</p>
+            <p>Tab - Toggle UI</p>
+        </div>
+
+        <div id="creation-panel" class="ui-panel hidden">
+            <h3>Create Object</h3>
+            <button id="create-cube-btn">Cube</button>
+            <button id="create-sphere-btn">Sphere</button>
+            <button id="create-cylinder-btn">Cylinder</button>
+            <button id="create-custom-btn">Custom Polygon</button>
+            <div id="color-picker-container">
+                <label for="object-color">Color:</label>
+                <input type="color" id="object-color" value="#ff0000">
+            </div>
+            <button id="save-object-btn">Save Object</button>
+            <button id="cancel-creation-btn">Cancel</button>
+        </div>
+
+        <div id="music-panel" class="ui-panel">
+            <h3>Music Player</h3>
+            <div id="current-track">No track playing</div>
+            <div id="music-controls">
+                <input type="file" id="music-upload" accept="audio/*">
+                <button id="play-music-btn" disabled>Play</button>
+                <button id="pause-music-btn" disabled>Pause</button>
+            </div>
+            <div id="music-tracks">
+                <h4>Music Library</h4>
+                <ul id="music-list"></ul>
+            </div>
+        </div>
+
+        <div id="minimap" class="ui-panel">
+            <canvas id="minimap-canvas"></canvas>
+        </div>
+    </div>
+
+    <div id="crosshair">+</div>
+    <div id="interaction-prompt" class="hidden">Press E to interact</div>
+
+    <script type="module" src="config.js"></script>
+    <script type="module" src="main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
