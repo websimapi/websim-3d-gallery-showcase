@@ -1,4 +1,3 @@
-import { Howl, Howler } from 'howler';
 import { CONFIG } from './config.js';
 
 export class AudioManager {

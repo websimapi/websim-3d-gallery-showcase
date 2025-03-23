@@ -6,7 +6,6 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutlinePass } from 'three/addons/postprocessing/OutlinePass.js';
-import { Howl } from 'howler';
 import { CONFIG } from './config.js';
 import { WorldManager } from './world.js';
 import { PlayerController } from './player.js';
@@ -244,4 +243,3 @@ document.addEventListener('DOMContentLoaded', () => {
     const app = new Gallery3DApp();
     window.app = app; // For debugging
 });
-
